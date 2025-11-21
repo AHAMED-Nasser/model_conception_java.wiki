@@ -46,3 +46,5 @@ Le Sujet joueur contient les états:
 #### Observateur
 
 * HUD, barre de vie, barre d'XP, barre de faim, effet de potion, etc.
+
+Chaque Observer veut être avertie quand l'état du joueur change.
