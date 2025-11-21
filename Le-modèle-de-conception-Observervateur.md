@@ -20,7 +20,7 @@ On est proche du modèle MVC (Modèle Vue Contrôleur).
 
 ## Exemple (Minecraft)
 
-Imaginons Steve dans Minecraft. Il possède :
+Imaginons un joueur (moi ou vous) dans Minecraft. Il possède :
 * des cœurs de vies
 * une barre de faim
 * une barre d'XP
@@ -42,3 +42,7 @@ Le Sujet joueur contient les états:
 * vie
 * faim
 * XP
+
+#### Observateur
+
+* HUD, barre de vie, barre d'XP, barre de faim, effet de potion, etc.
