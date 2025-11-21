@@ -18,4 +18,27 @@ On veut éviter de faire des appels partout dans le code et en plus, on rend le 
 
 On est proche du modèle MVC (Modèle Vue Contrôleur).
 
-## Exemple
+## Exemple (Minecraft)
+
+Imaginons Steve dans Minecraft. Il possède :
+* des cœurs de vies
+* une barre de faim
+* une barre d'XP
+* un écran HUD (interface affiche)
+
+Dans Minecraft, quand le joueur
+* 👉 perd ou gagne de la vie
+* 👉 perd ou gagne de l'XP
+* 👉 perd ou gagne des bar de faim...
+
+L'interface HUD se met automatiquement à jours.
+
+C'est exactement le pattern Observer.
+
+### Les rôles Observateur/Sujet dans Minecraft
+#### Sujet
+
+Le Sujet joueur contient les états:
+* vie
+* faim
+* XP
