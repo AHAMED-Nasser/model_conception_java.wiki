@@ -88,6 +88,18 @@ Le Sujet joueur contient les états:
 Chaque Observer veut être avertie quand l'état du joueur change.<br>
 
 **Imaginons la situation suivante !**<br>
-Le joueur fait une chute et perd des points de vies.<br>
-Il va se passer ceci :<br>
-La classe qui gère le joueur va appelé une méthode qui va avertir l'Observer qui surveil les dégat de chutes de mettre à jour la barre de point de vie.
+
+![ObserverExempleMinecrat](https://github.com/user-attachments/assets/7f4606f4-5fc5-47fb-9a63-2c6e5bc7b5ee)
+
+Ici quand le personnage Steve va tombé, il va perdre des points de vies.<br>
+* Ceci aura pour concéquence de lancer la méthode ```void setHealth(int value)``` qui se trouve dans la classe ```Player``` par exemple.
+* Dans la méthode ```void setHealth(int value)``` on executer une autre méthode appelé ```void notifyObserver(String eventType, int value)```.
+* Cette méthode ```notifyObserver(String eventType, int value)``` est définie dans la classe ```Player```.
+* Le rôle de cette méthode est d'aller regarder chaqu'un des ```Observer``` qui sont stocker dans une ```List<Observer>``` et d'executer la méthode ```update()``` de chaque ```Observer```.
+* Lors de cette execution, on va faire une vérification et voir si le type d'evenement correspond à la chaine de caractère passer en paramètre de ```void notifyObserver(String eventType, int value)```.
+* Si le type correspond, ici par exemple ```"HEALTH"```, on va afficher une chaine de caractère.
+```java
+if (eventType.equals("HEALTH")) {
+    System.out.println("Point de vie mise à jour : " + value);
+}
+```
