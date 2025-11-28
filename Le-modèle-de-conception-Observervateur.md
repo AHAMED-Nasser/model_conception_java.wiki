@@ -116,9 +116,4 @@ Voici maintenant une implémentation complète et propre du pattern Observer, ap
 
 ## Interface observateur
 
-`package interfaces;
 
-public interface Observateur {
-    void update(String eventType, double value);
-}
-`
