@@ -99,7 +99,7 @@ Chaque Observer veut être avertie quand l'état du joueur change.<br>
 ![ObserverExempleMinecrat](https://github.com/user-attachments/assets/7f4606f4-5fc5-47fb-9a63-2c6e5bc7b5ee)
 
 Ici quand le personnage Steve va tombé, il va perdre des points de vies.<br>
-* Ceci aura pour concéquence de lancer la méthode ```void setHealth(int value)``` qui se trouve dans la classe ```Player``` par exemple.
+* Ceci aura pour conséquence de lancer la méthode ```void setHealth(int value)``` qui se trouve dans la classe ```Player``` par exemple.
 * Dans la méthode ```void setHealth(int value)``` on executer une autre méthode appelé ```void notifyObserver(String eventType, int value)```.
 * Cette méthode ```notifyObserver(String eventType, int value)``` est définie dans la classe ```Player```.
 * Le rôle de cette méthode est d'aller regarder chaqu'un des ```Observer``` qui sont stocker dans une ```List<Observer>``` et d'executer la méthode ```update()``` de chaque ```Observer```.
@@ -110,3 +110,4 @@ if (eventType.equals("setHealth")) {
     System.out.println("Point de vie mise à jour : " + value);
 }
 ```
+# Exemple du code Minecraft
