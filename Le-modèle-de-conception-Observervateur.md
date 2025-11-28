@@ -24,8 +24,15 @@ Le paterne Observer se base sur les points suivants :
 * **Les interfaces** : L’Observer repose presque toujours sur des interfaces comme :
 
 ```java
-interface Observer { void update(); }
-interface Subject { void notifyObservers(); }
+public interface Observer {
+    void update();
+}
+
+public interface Subject {
+    void registerObserver(Observer o);
+    void removeObserver(Observer o);
+    void notifyObservers(String eventType, int value);
+}
 ```
 
 * **Les listes d'objets** : Le sujet doit stocker une liste d'Observer (souvent de type ```List<Observer>```)
@@ -34,9 +41,9 @@ private List<Observer> observers = new ArrayList<>();
 ```
 * **Les appels de méthodes** : Quand le sujet change, il appelle la méthode update() des observateurs.
 ```java
-public void notifyObservers() {
+public void notifyObservers(String eventType, int value) {
     for (Observer o : observers) {
-        o.update();
+        o.update(eventType, value);
     }
 }
 ```
@@ -97,9 +104,9 @@ Ici quand le personnage Steve va tombé, il va perdre des points de vies.<br>
 * Cette méthode ```notifyObserver(String eventType, int value)``` est définie dans la classe ```Player```.
 * Le rôle de cette méthode est d'aller regarder chaqu'un des ```Observer``` qui sont stocker dans une ```List<Observer>``` et d'executer la méthode ```update()``` de chaque ```Observer```.
 * Lors de cette execution, on va faire une vérification et voir si le type d'evenement correspond à la chaine de caractère passer en paramètre de ```void notifyObserver(String eventType, int value)```.
-* Si le type correspond, ici par exemple ```"HEALTH"```, on va afficher une chaine de caractère.
+* Si le type correspond, ici par exemple ```"setHealth"```, on va afficher une chaine de caractère.
 ```java
-if (eventType.equals("HEALTH")) {
+if (eventType.equals("setHealth")) {
     System.out.println("Point de vie mise à jour : " + value);
 }
 ```
