@@ -111,3 +111,14 @@ if (eventType.equals("setHealth")) {
 }
 ```
 # Exemple du code Minecraft
+
+Voici maintenant une implémentation complète et propre du pattern Observer, appliquée à un joueur (Subject), un HUD (Observer) et un système sonore (Observer).
+
+## Interface observateur
+
+`package interfaces;
+
+public interface Observateur {
+    void update(String eventType, double value);
+}
+`
