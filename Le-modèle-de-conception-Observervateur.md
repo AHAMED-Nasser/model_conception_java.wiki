@@ -222,10 +222,11 @@ public class SoundSystem implements Observateur {
     }
 }
 ```
-### La classe MinecraftGame illustre comment utiliser le pattern Observer dans un cas pratique inspiré de Minecraft.
-Elle met en place un joueur, des observateurs, puis simule des événements du jeu (perte de vie, gain d’XP). <br>
 
 # Voici le code : 
+
+### La classe MinecraftGame illustre comment utiliser le pattern Observer dans un cas pratique inspiré de Minecraft.
+Elle met en place un joueur, des observateurs, puis simule des événements du jeu (perte de vie, gain d’XP). <br>
 
 ``` java 
 import classes.HUD;
