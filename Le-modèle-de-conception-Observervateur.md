@@ -123,4 +123,102 @@ public interface Observateur {
     void update(String eventType, double value);
 }
 ```
+## Interface Subject
 
+``` java
+package interfaces;
+
+public interface Subject {
+    void registerObserver(Observateur o);
+    void removeObserver(Observateur o);
+    void notifyObservers(String eventType, double value);
+}
+```
+## Classe Player (le Sujet)
+
+``` java
+package classes;
+
+import interfaces.Observateur;
+import interfaces.Subject;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Player implements Subject {
+
+    private List<Observateur> observers = new ArrayList<>();
+
+    private int health;
+    private double xp;
+
+    public void registerObserver(Observateur o) {
+        observers.add(o);
+    }
+
+    public void removeObserver(Observateur o) {
+        observers.remove(o);
+    }
+
+    @Override
+    public void notifyObservers(String eventType, double value) {
+        for (Observateur o : observers) {
+            o.update(eventType, value);
+        }
+    }
+
+    // Methods that changes the stat
+
+    public void setHealth(int health) {
+        this.health = health;
+        notifyObservers("HEALTH", health);
+    }
+
+    public void setXP(double xp) {
+        this.xp = xp;
+        notifyObservers("XP", xp);
+    }
+}
+```
+
+## Classe HUD (Observer)
+
+``` java
+package classes;
+
+import interfaces.Observateur;
+
+public class HUD implements Observateur {
+    @Override
+    public void update(String eventType, double value) {
+        if (eventType.equals("HEALTH")) {
+            System.out.println("[classes.HUD] Point de vie mise à jour : " + value);
+        }
+
+        if (eventType.equals("XP")) {
+            System.out.println("[classes.HUD] XP mise à jour : " + value);
+        }
+    }
+}
+```
+
+## Classe SoundSystem (Observer)
+
+``` java
+package classes;
+
+import interfaces.Observateur;
+
+public class SoundSystem implements Observateur {
+    @Override
+    public void update(String eventType, double value) {
+        if (eventType.equals("HEALTH")) {
+            System.out.println("[classes.SoundSystem] bruit de dégât de chute");
+        }
+
+        if (eventType.equals("XP")) {
+            System.out.println("[classes.SoundSystem] bruit de gain xp");
+        }
+    }
+}
+```
