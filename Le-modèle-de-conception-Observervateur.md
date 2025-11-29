@@ -25,7 +25,7 @@ Le paterne Observer se base sur les points suivants :
 
 ```java
 public interface Observer {
-    void update();
+    void update(EventType eventType, double value);
 }
 
 public interface Subject {
@@ -225,10 +225,10 @@ public class SoundSystem implements Observateur {
 }
 ```
 
-# Voici le code : 
+## Utilisation dans Main : 
 
-### * La classe MinecraftGame illustre comment utiliser le pattern Observer dans un cas pratique inspiré de Minecraft.
-Elle met en place un joueur, des observateurs, puis simule des événements du jeu (perte de vie, gain d’XP). <br>
+**La classe MinecraftGame illustre comment utiliser le pattern Observer dans un cas pratique inspiré de Minecraft.
+Elle met en place un joueur, des observateurs, puis simule des événements du jeu (perte de vie, gain d’XP).** <br>
 
 ``` java 
 import classes.HUD;
@@ -256,4 +256,17 @@ public class MinecraftGame {
         steve.setXP(0.90);
     }
 }
+```
+## Résultat attendu dans le terminal
+
+```
+--- Début de la partie ---
+
+ Steve tombe de haut
+[classes.HUD] Point de vie mise à jour : 2.0
+[classes.SoundSystem] bruit de dégât de chute
+
+ Steve mine du charbon de haut
+[classes.HUD] XP mise à jour : 0.9
+[classes.SoundSystem] bruit de gain xp
 ```
