@@ -152,10 +152,12 @@ public class Player implements Subject {
     private int health;
     private double xp;
 
+    @Override
     public void registerObserver(Observateur o) {
         observers.add(o);
     }
 
+    @Override
     public void removeObserver(Observateur o) {
         observers.remove(o);
     }
