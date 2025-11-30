@@ -302,9 +302,10 @@ public class MinecraftGame {
 [classes.SoundSystem] bruit de gain xp
 ```
 
-> Source utilisé : 
-* Inspiré de ce site : https://www.editions-eni.fr/livre/design-patterns-en-java-descriptions-et-solutions-illustrees-en-uml-2-et-java-5e-edition-les-23-modeles-de-conception-9782409037603/le-pattern-observer
-* Discutions avec Gemini pour rendre le code générique : https://gemini.google.com/share/5e19371ed8a8
-* Utilisation de ChatGPT pour comprendre le concept du paterne Observer.
+> Source utilisé :
+* Utilisation de ChatGPT et Google pour comprendre le concept du paterne Observer.
+* Inspiration avec ce site : https://www.editions-eni.fr/livre/design-patterns-en-java-descriptions-et-solutions-illustrees-en-uml-2-et-java-5e-edition-les-23-modeles-de-conception-9782409037603/le-pattern-observer
+* Discutions avec Gemini pour à "peu près" rendre le code générique : https://gemini.google.com/share/5e19371ed8a8
+
 
 > Wiki créer par AHAMED Nasser et CANTOR Romain
