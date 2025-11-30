@@ -1,21 +1,25 @@
-# Introduction
+Introduction
+============
 
 Les design patterns sont des solutions éprouvées à des problèmes courants en programmation orientée objet.
 
 L'Observateur est un patron de conception comportemental qui permet à certains objets d'envoyer des notifications concernant leur état à d'autres objets.
 
-# Définition du pattern Observer
+Définition du pattern Observer
+==============================
 
 Un **Observer** définit une relation entre objets.
 * Un objet appelé 'Sujet' détient un état.
 * Plusieurs 'Observateurs' veulent être informés des changements de cet état.
 * Lorsqu'un changement se produit, le sujet notifie automatiquement ses observateurs.
 
-# Quel problème résout le paterne Observer ?
+Quel problème résout le paterne Observer ?
+==========================================
 
 **Comment peut-on faire pour que plusieurs objets soient automatiquement informés lorsqu'un autre objet change d'état, sans créer de dépendance forte entre eux ?**
 
-# De quelle connaissance se base ce paterne ?
+De quelle connaissance se base ce paterne ?
+===========================================
 
 Le paterne Observer se base sur les points suivants :
 
@@ -51,7 +55,8 @@ public void notifyObservers(String eventType, Double value) {
 ```
 * **Le principe de responsabilité unique (SRP)** : Stipule qu'une classe ne devrait avoir qu'une seule raison de changer et une seule responsabilité.
 
-# Quand utiliser ce modèle ?
+Quand utiliser ce modèle ?
+==========================
 
 On utilise **Observer** lorsque plusieurs objets doivent réagir automatiquement à un changement.
 On veut éviter de faire des appels partout dans le code et en plus, on rend le code plus flexible.
@@ -112,9 +117,21 @@ if (eventType == EventType.HEALTH) {
     System.out.println("[classes.HUD] Point de vie mise à jour : " + value);
 }
 ```
-# Exemple du code Minecraft
+Exemple du code Minecraft
+=========================
 
 Voici maintenant une implémentation complète et propre du pattern Observer, appliquée à un joueur (Subject), un HUD (Observer) et un système sonore (Observer).
+
+## Enumerateur EventType
+
+```java
+package enums;
+
+public enum EventType {
+    HEALTH,
+    XP
+}
+```
 
 ## Interface observateur
 
@@ -138,54 +155,6 @@ public interface Subject<T> {
     void registerObserver(Observateur<T> o);
     void removeObserver(Observateur<T> o);
     void notifyObservers(EventType eventType, T value);
-}
-
-```
-## Classe Player (le Sujet)
-
-``` java
-package classes;
-
-import enums.EventType;
-import interfaces.Observateur;
-import interfaces.Subject;
-
-import java.util.ArrayList;
-import java.util.List;
-
-public class Player implements Subject<Double> {
-
-    private List<Observateur<Double>> observers = new ArrayList<>();
-
-    private double health;
-    private double xp;
-
-    public void registerObserver(Observateur<Double> o) {
-        observers.add(o);
-    }
-
-    public void removeObserver(Observateur<Double> o) {
-        observers.remove(o);
-    }
-
-    @Override
-    public void notifyObservers(EventType eventType, Double value) {
-        for (Observateur<Double> o : observers) {
-            o.update(eventType, value);
-        }
-    }
-
-    // Methods that changes the stat
-
-    public void setHealth(double health) {
-        this.health = health;
-        notifyObservers(EventType.HEALTH, health);
-    }
-
-    public void setXP(double xp) {
-        this.xp += xp;
-        notifyObservers(EventType.XP, xp);
-    }
 }
 
 ```
@@ -236,6 +205,57 @@ public class SoundSystem implements Observateur<Double> {
 
 ```
 
+## Classe Player (le Sujet)
+
+``` java
+package classes;
+
+import enums.EventType;
+import interfaces.Observateur;
+import interfaces.Subject;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Player implements Subject<Double> {
+
+    private List<Observateur<Double>> observers = new ArrayList<>();
+
+    private double health;
+    private double xp;
+
+    @Override
+    public void registerObserver(Observateur<Double> o) {
+        observers.add(o);
+    }
+
+    @Override
+    public void removeObserver(Observateur<Double> o) {
+        observers.remove(o);
+    }
+
+    @Override
+    public void notifyObservers(EventType eventType, Double value) {
+        for (Observateur<Double> o : observers) {
+            o.update(eventType, value);
+        }
+    }
+
+    // Les méthodes qui change les status du personnage
+
+    public void setHealth(double health) {
+        this.health = health;
+        notifyObservers(EventType.HEALTH, health);
+    }
+
+    public void setXP(double xp) {
+        this.xp += xp;
+        notifyObservers(EventType.XP, xp);
+    }
+}
+
+```
+
 ## Utilisation dans Main : 
 
 **La classe MinecraftGame illustre comment utiliser le pattern Observer dans un cas pratique inspiré de Minecraft.
@@ -281,3 +301,10 @@ public class MinecraftGame {
 [classes.HUD] XP mise à jour : 0.9
 [classes.SoundSystem] bruit de gain xp
 ```
+
+> Source utilisé : 
+* Inspiré de ce site : https://www.editions-eni.fr/livre/design-patterns-en-java-descriptions-et-solutions-illustrees-en-uml-2-et-java-5e-edition-les-23-modeles-de-conception-9782409037603/le-pattern-observer
+* Discutions avec Gemini pour rendre le code générique : https://gemini.google.com/share/5e19371ed8a8
+* Utilisation de ChatGPT pour comprendre le concept du paterne Observer.
+
+> Wiki créer par AHAMED Nasser et CANTOR Romain
