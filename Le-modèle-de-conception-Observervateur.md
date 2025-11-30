@@ -24,32 +24,32 @@ Le paterne Observer se base sur les points suivants :
 * **Les interfaces** : L’Observer repose presque toujours sur des interfaces comme :
 
 ```java
-public interface Observer {
-    void update(EventType eventType, double value);
+import enums.EventType;
+
+public interface Observer<T> {
+    void update(EventType eventType, T value);
 }
 
-public interface Subject {
-    void registerObserver(Observer o);
-    void removeObserver(Observer o);
-    void notifyObservers(String eventType, int value);
+public interface Subject<T> {
+    void registerObserver(Observer<T> o);
+    void removeObserver(Observer<T> o);
+    void notifyObservers(EventType eventType, T value);
 }
 ```
 
 * **Les listes d'objets** : Le sujet doit stocker une liste d'Observer (souvent de type ```List<Observer>```)
 ```java
-private List<Observer> observers = new ArrayList<>();
+private List<Observer<Double>> observers = new ArrayList<>();
 ```
-* **Les appels de méthodes** : Quand le sujet change, il appelle la méthode update() des observateurs.
+* **Les appels de méthodes** : Quand le sujet change, il appelle la méthode ```update()``` des observateurs.
 ```java
-public void notifyObservers(String eventType, int value) {
-    for (Observer o : observers) {
+public void notifyObservers(String eventType, Double value) {
+    for (Observer<Double> o : observers) {
         o.update(eventType, value);
     }
 }
 ```
 * **Le principe de responsabilité unique (SRP)** : Stipule qu'une classe ne devrait avoir qu'une seule raison de changer et une seule responsabilité.
-
-
 
 # Quand utiliser ce modèle ?
 
@@ -97,17 +97,19 @@ Chaque Observer veut être avertie quand l'état du joueur change.<br>
 **Imaginons la situation suivante !**<br>
 
 ![ObserverExempleMinecrat](https://github.com/user-attachments/assets/7f4606f4-5fc5-47fb-9a63-2c6e5bc7b5ee)
+> Note : L'image ci-dessus n'est plus à jours. Dans l'image on a la méthode ```notifyObserver()``` qui prend en premier paramètre une chaine de caractère, ce qui n'est plus le cas par la suite, car les ```Enums``` sont plus logique. Mais la logique du programme reste la même.
+On passe donc de ```notifyObserver(String eventType, Double value)``` à ```notifyObserver(EventType eventType, Double value)``` avec ```EventType``` qui est un ```Enum```.
 
-Ici quand le personnage Steve va tombé, il va perdre des points de vies.<br>
-* Ceci aura pour conséquence de lancer la méthode ```void setHealth(int value)``` qui se trouve dans la classe ```Player``` par exemple.
-* Dans la méthode ```void setHealth(int value)``` on executer une autre méthode appelé ```void notifyObserver(String eventType, int value)```.
-* Cette méthode ```notifyObserver(String eventType, int value)``` est définie dans la classe ```Player```.
-* Le rôle de cette méthode est d'aller regarder chaqu'un des ```Observer``` qui sont stocker dans une ```List<Observer>``` et d'executer la méthode ```update()``` de chaque ```Observer```.
-* Lors de cette execution, on va faire une vérification et voir si le type d'evenement correspond à la chaine de caractère passer en paramètre de ```void notifyObserver(String eventType, int value)```.
-* Si le type correspond, ici par exemple ```"setHealth"```, on va afficher une chaine de caractère.
+Quand le personnage Steve va tombé, il va perdre des points de vies.<br>
+* Ceci aura pour conséquence de lancer la méthode ```void setHealth(double value)``` qui se trouve dans la classe ```Player```.
+* Dans la méthode ```void setHealth(double value)``` on executer une autre méthode appelé ```void notifyObserver(EventType eventType, Double value)```.
+* Cette méthode ```notifyObserver(EventType eventType, Double value)``` est définie dans la classe ```Player```.
+* Le rôle de cette méthode est d'aller regarder chaqu'un des ```Observer``` qui sont stocker dans une ```List<Observer<Double>>``` et d'executer la méthode ```update(EventType eventType, Double value)``` de chaque ```Observer```.
+* Lors de cette execution, on va faire une vérification et voir si le type d'evenement correspond à l'```enum``` passer en paramètre de ```void notifyObserver(EventType eventType, Double value)```.
+* Si le type correspond, ici par exemple ```EventType.HEALTH```, on va afficher une chaine de caractère qui informe à l'utilisateur l'état du joueur.
 ```java
-if (eventType.equals("setHealth")) {
-    System.out.println("Point de vie mise à jour : " + value);
+if (eventType == EventType.HEALTH) {
+    System.out.println("[classes.HUD] Point de vie mise à jour : " + value);
 }
 ```
 # Exemple du code Minecraft
@@ -119,8 +121,10 @@ Voici maintenant une implémentation complète et propre du pattern Observer, ap
 ``` java 
 package interfaces;
 
-public interface Observateur {
-    void update(String eventType, double value);
+import enums.EventType;
+
+public interface Observateur<T> {
+    void update(EventType eventType, T value);
 }
 ```
 ## Interface Subject
@@ -128,59 +132,62 @@ public interface Observateur {
 ``` java
 package interfaces;
 
-public interface Subject {
-    void registerObserver(Observateur o);
-    void removeObserver(Observateur o);
-    void notifyObservers(String eventType, double value);
+import enums.EventType;
+
+public interface Subject<T> {
+    void registerObserver(Observateur<T> o);
+    void removeObserver(Observateur<T> o);
+    void notifyObservers(EventType eventType, T value);
 }
+
 ```
 ## Classe Player (le Sujet)
 
 ``` java
 package classes;
 
+import enums.EventType;
 import interfaces.Observateur;
 import interfaces.Subject;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class Player implements Subject {
+public class Player implements Subject<Double> {
 
-    private List<Observateur> observers = new ArrayList<>();
+    private List<Observateur<Double>> observers = new ArrayList<>();
 
-    private int health;
+    private double health;
     private double xp;
 
-    @Override
-    public void registerObserver(Observateur o) {
+    public void registerObserver(Observateur<Double> o) {
         observers.add(o);
     }
 
-    @Override
-    public void removeObserver(Observateur o) {
+    public void removeObserver(Observateur<Double> o) {
         observers.remove(o);
     }
 
     @Override
-    public void notifyObservers(String eventType, double value) {
-        for (Observateur o : observers) {
+    public void notifyObservers(EventType eventType, Double value) {
+        for (Observateur<Double> o : observers) {
             o.update(eventType, value);
         }
     }
 
     // Methods that changes the stat
 
-    public void setHealth(int health) {
+    public void setHealth(double health) {
         this.health = health;
-        notifyObservers("HEALTH", health);
+        notifyObservers(EventType.HEALTH, health);
     }
 
     public void setXP(double xp) {
-        this.xp = xp;
-        notifyObservers("XP", xp);
+        this.xp += xp;
+        notifyObservers(EventType.XP, xp);
     }
 }
+
 ```
 
 ## Classe HUD (Observer)
@@ -188,17 +195,19 @@ public class Player implements Subject {
 ``` java
 package classes;
 
+import enums.EventType;
 import interfaces.Observateur;
 
-public class HUD implements Observateur {
+
+public class HUD<T> implements Observateur<Double> {
     @Override
-    public void update(String eventType, double value) {
-        if (eventType.equals("HEALTH")) {
+    public void update(EventType eventType, Double value) {
+        if (eventType == EventType.HEALTH) {
             System.out.println("[classes.HUD] Point de vie mise à jour : " + value);
         }
 
-        if (eventType.equals("XP")) {
-            System.out.println("[classes.HUD] XP mise à jour : " + value);
+        if (eventType == EventType.XP) {
+            System.out.println(("[classes.HUD] XP mise à jour : +" + value));
         }
     }
 }
@@ -209,20 +218,22 @@ public class HUD implements Observateur {
 ``` java
 package classes;
 
+import enums.EventType;
 import interfaces.Observateur;
 
-public class SoundSystem implements Observateur {
+public class SoundSystem implements Observateur<Double> {
     @Override
-    public void update(String eventType, double value) {
-        if (eventType.equals("HEALTH")) {
+    public void update(EventType eventType, Double value) {
+        if (eventType == EventType.HEALTH) {
             System.out.println("[classes.SoundSystem] bruit de dégât de chute");
         }
 
-        if (eventType.equals("XP")) {
+        if (eventType == EventType.XP) {
             System.out.println("[classes.SoundSystem] bruit de gain xp");
         }
     }
 }
+
 ```
 
 ## Utilisation dans Main : 
@@ -249,7 +260,7 @@ public class MinecraftGame {
 
         // Steve prend des dégâts de chute
         System.out.println("\n Steve tombe de haut");
-        steve.setHealth(2);
+        steve.setHealth(2.0);
 
         // Steve gagne de l'expériences
         System.out.println("\n Steve mine du charbon de haut");
