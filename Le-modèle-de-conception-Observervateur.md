@@ -30,25 +30,25 @@ Le paterne Observer se base sur les points suivants :
 ```java
 import enums.EventType;
 
-public interface Observer<T> {
+public interface Observateur<T> {
     void update(EventType eventType, T value);
 }
 
 public interface Subject<T> {
-    void registerObserver(Observer<T> o);
-    void removeObserver(Observer<T> o);
+    void registerObserver(Observateur<T> o);
+    void removeObserver(Observateur<T> o);
     void notifyObservers(EventType eventType, T value);
 }
 ```
 
 * **Les listes d'objets** : Le sujet doit stocker une liste d'Observer (souvent de type ```List<Observer>```)
 ```java
-private List<Observer<Double>> observers = new ArrayList<>();
+private List<Observateur<Double>> observers = new ArrayList<>();
 ```
 * **Les appels de méthodes** : Quand le sujet change, il appelle la méthode ```update()``` des observateurs.
 ```java
 public void notifyObservers(String eventType, Double value) {
-    for (Observer<Double> o : observers) {
+    for (Observateur<Double> o : observers) {
         o.update(eventType, value);
     }
 }
