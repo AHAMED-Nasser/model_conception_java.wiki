@@ -21,6 +21,8 @@ Quel problème résout le paterne Observer ?
 De quelle connaissance se base ce paterne ?
 ===========================================
 
+> Pour la suite notera ``Observateur`` au lieu de ``Observer``, car ce dernier nom est déjà utilisé par défaut.
+
 Le paterne Observer se base sur les points suivants :
 
 * **Le couplage** : Le couplage fort se produit lorsque deux classes sont fortement liées et dépendent étroitement l'une de l'autre. On veut éviter ça.
@@ -47,7 +49,7 @@ private List<Observateur<Double>> observers = new ArrayList<>();
 ```
 * **Les appels de méthodes** : Quand le sujet change, il appelle la méthode ```update()``` des observateurs.
 ```java
-public void notifyObservers(String eventType, Double value) {
+public void notifyObservers(EventType eventType, Double value) {
     for (Observateur<Double> o : observers) {
         o.update(eventType, value);
     }
@@ -69,7 +71,7 @@ Imaginons un joueur (moi ou vous) dans Minecraft. Il possède :
 * des cœurs de vies
 * une barre de faim
 * une barre d'XP
-* un écran HUD (interface affiche)
+* un écran HUD (interface d'affichage)
 
 Dans Minecraft, quand le joueur
 * 👉 perd ou gagne de la vie
@@ -168,7 +170,7 @@ import enums.EventType;
 import interfaces.Observateur;
 
 
-public class HUD<T> implements Observateur<Double> {
+public class HUD implements Observateur<Double> {
     @Override
     public void update(EventType eventType, Double value) {
         if (eventType == EventType.HEALTH) {
