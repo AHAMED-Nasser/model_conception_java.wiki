@@ -41,7 +41,7 @@ public interface Subject<T> {
 }
 ```
 
-* **Les listes d'objets** : Le sujet doit stocker une liste d'Observer (souvent de type ```List<Observer>```)
+* **Les listes d'objets** : Le sujet doit stocker une liste d'Observer (souvent de type ```List<Observateur>```)
 ```java
 private List<Observateur<Double>> observers = new ArrayList<>();
 ```
